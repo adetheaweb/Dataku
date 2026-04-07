@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Brankas_Ade - Keuangan Pribadi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #d4e0ec 0%, #b8c8dc 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* ---------- LOGIN PAGE ---------- */
+        .login-card {
+            max-width: 400px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 56px;
+            padding: 40px 28px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        .brand-icon {
+            font-size: 3.5rem;
+            background: #1e2b3c20;
+            display: inline-block;
+            padding: 16px;
+            border-radius: 80px;
+            margin-bottom: 16px;
+        }
+        .brand h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e2b3c, #2c7da0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .brand p {
+            color: #2c7da0;
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+        .access-input {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 1rem;
+            border: 1.5px solid #e2edf2;
+            border-radius: 60px;
+            outline: none;
+            text-align: center;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            background: #fefefe;
+        }
+        .access-input:focus {
+            border-color: #2c7da0;
+            box-shadow: 0 0 0 3px rgba(44,125,160,0.2);
+        }
+        .login-btn {
+            background: linear-gradient(95deg, #1e2b3c, #2c7da0);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .login-btn:active {
+            transform: scale(0.97);
+        }
+        .error-msg {
+            color: #c2410c;
+            font-size: 0.8rem;
+            margin-top: 12px;
+        }
+        .info-note {
+            margin-top: 24px;
+            font-size: 0.7rem;
+            color: #5b6e8c;
+            background: #eef2f7;
+            padding: 8px;
+            border-radius: 40px;
+        }
+
+        /* ---------- DASHBOARD (sama seperti sebelumnya) ---------- */
+        .dashboard-container {
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            display: none;
+        }
+        .header-app {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 60px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .user-badge {
+            font-weight: 600;
+            color: #1e2b3c;
+            background: #e6f0f5;
+            padding: 6px 16px;
+            border-radius: 40px;
+        }
+        .logout-btn {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 6px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 18px 20px;
+            flex: 1;
+            min-width: 140px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        .card h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #5b6e8c;
+            margin-bottom: 8px;
+        }
+        .card .amount {
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+        .card.income .amount { color: #2e7d64; }
+        .card.expense .amount { color: #c2410c; }
+        .card.balance .amount { color: #1e3a5f; }
+        .card.savings .amount { color: #0f3b4c; }
+        .saving-panel {
+            background: linear-gradient(135deg, #1e2b3c, #0f2c3b);
+            border-radius: 32px;
+            padding: 20px;
+            margin-bottom: 24px;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .saving-stats .label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        .saving-stats .value {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+        .saving-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .saving-input {
+            display: flex;
+            gap: 8px;
+            background: rgba(255,255,255,0.15);
+            padding: 6px 12px;
+            border-radius: 60px;
+            align-items: center;
+        }
+        .saving-input input {
+            background: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 40px;
+            width: 130px;
+            font-size: 1rem;
+        }
+        .saving-input button {
+            background: #e9b35f;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .saving-input button.withdraw {
+            background: #c2410c;
+            color: white;
+        }
+        .form-card {
+            background: white;
+            border-radius: 28px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        input, select, button {
+            border: 1px solid #cbd5e1;
+            border-radius: 60px;
+            padding: 12px 18px;
+            font-size: 1rem;
+            background: #fefefe;
+            outline: none;
+        }
+        .form-row input {
+            flex: 2;
+            min-width: 140px;
+        }
+        .form-row select {
+            flex: 1;
+        }
+        .form-row button {
+            background: #1e2b3c;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            flex: 1;
+        }
+        .btn-reset {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            margin-top: 8px;
+            width: 100%;
+        }
+        .history {
+            background: white;
+            border-radius: 28px;
+            padding: 8px 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            margin-top: 20px;
+        }
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 18px 20px 8px;
+            font-weight: 700;
+            border-bottom: 1px solid #e2edf2;
+        }
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            border-bottom: 1px solid #f0f2f5;
+        }
+        .transaction-desc {
+            font-weight: 600;
+        }
+        .transaction-date {
+            font-size: 0.7rem;
+            color: #7c8ba0;
+        }
+        .transaction-amount {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .income-text { color: #2e7d64; }
+        .expense-text { color: #c2410c; }
+        .saving-text { color: #0f3b4c; }
+        .delete-btn {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+        .delete-btn:hover { color: #dc2626; }
+        .empty { text-align: center; padding: 40px; color: #7c8ba0; }
+        .report-btn {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 16px;
+        }
+        /* Modal laporan */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        .modal-content {
+            max-width: 700px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 32px;
+            padding: 24px;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .report-table th, .report-table td {
+            border: 1px solid #cbd5e1;
+            padding: 10px;
+            text-align: left;
+        }
+        .print-btn {
+            background: #1e2b3c;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 40px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        @media print {
+            .modal-content { margin: 0; padding: 0; }
+            .modal-header button, .print-btn, .close-modal { display: none; }
+            body { background: white; }
+            .modal { position: relative; background: white; }
+        }
+        @media (max-width: 550px) {
+            .card .amount { font-size: 1.2rem; }
+            .saving-stats .value { font-size: 1.4rem; }
+            .saving-actions { flex-direction: column; width: 100%; }
+            .form-row { flex-direction: column; }
+            .form-row button, .form-row input, .form-row select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HALAMAN LOGIN -->
+<div id="loginPage" class="login-card">
+    <div class="brand">
+        <div class="brand-icon">🔒</div>
+        <h1>adetheabank</h1>
+        <p>Masukkan kode akses</p>
+    </div>
+    <input type="text" id="accessCode" class="access-input" placeholder="Kode akses" autocomplete="off">
+    <button id="loginSubmit" class="login-btn">🔓 Buka Aplikasi</button>
+    <div id="loginError" class="error-msg"></div>
+    <div class="info-note">💡 Gunakan kode: <strong>adethea</strong> (huruf kecil semua)</div>
+</div>
+
+<!-- DASHBOARD UTAMA -->
+<div id="dashboard" class="dashboard-container">
+    <div class="header-app">
+        <div class="user-badge">👤 Brankas_Ade</div>
+        <button id="logoutBtn" class="logout-btn">🚪 Keluar</button>
+    </div>
+    <button id="printReportBtn" class="report-btn">📊 Cetak Laporan Bulanan</button>
+
+    <div class="summary">
+        <div class="card income"><h3>💵 Total Pemasukan</h3><div class="amount" id="totalIncome">Rp 0</div></div>
+        <div class="card expense"><h3>📉 Total Pengeluaran</h3><div class="amount" id="totalExpense">Rp 0</div></div>
+        <div class="card balance"><h3>💰 Sisa Kas</h3><div class="amount" id="balance">Rp 0</div></div>
+        <div class="card savings"><h3>🏦 Tabungan</h3><div class="amount" id="totalSavings">Rp 0</div></div>
+    </div>
+
+    <div class="saving-panel">
+        <div class="saving-stats"><div class="label">TOTAL TABUNGAN</div><div class="value" id="savingsValue">Rp 0</div></div>
+        <div class="saving-actions">
+            <div class="saving-input"><input type="number" id="savingAmount" value="100000"><button id="depositBtn">Setor ke Tabungan</button></div>
+            <div class="saving-input"><button id="withdrawBtn" class="withdraw">Ambil dari Tabungan</button></div>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <div class="form-row"><input type="text" id="desc" placeholder="Deskripsi"><input type="number" id="amountNominal" placeholder="Jumlah (Rp)"></div>
+        <div class="form-row"><select id="typeSelect"><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select><button id="addTransBtn">+ Tambah Transaksi</button></div>
+        <button id="resetBtn" class="btn-reset">🗑️ Reset Semua Data</button>
+    </div>
+
+    <div class="history">
+        <div class="history-header">📋 Riwayat Transaksi</div>
+        <div id="transList"><div class="empty">Belum ada transaksi</div></div>
+    </div>
+</div>
+
+<!-- MODAL LAPORAN -->
+<div id="reportModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header"><h2>📅 Laporan Keuangan Per Bulan</h2><button class="close-modal">&times;</button></div>
+        <table class="report-table"><thead><tr><th>Bulan</th><th>Pemasukan</th><th>Pengeluaran</th><th>Saldo</th></tr></thead><tbody id="reportBody"></tbody></table>
+        <button id="printReportModalBtn" class="print-btn">🖨️ Cetak / Simpan PDF</button>
+    </div>
+</div>
+
+<script>
+    // ======================== DATA KEUANGAN ========================
+    let transactions = [];  // { id, desc, amount, type, date }
+
+    function formatRupiah(angka) {
+        if (isNaN(angka)) angka = 0;
+        return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+    }
+
+    function calculateAll() {
+        let totalIncome = 0, totalExpense = 0, totalSavingIn = 0, totalSavingOut = 0;
+        for (let t of transactions) {
+            if (t.type === 'income') totalIncome += t.amount;
+            else if (t.type === 'expense') totalExpense += t.amount;
+            else if (t.type === 'saving_in') totalSavingIn += t.amount;
+            else if (t.type === 'saving_out') totalSavingOut += t.amount;
+        }
+        const balance = totalIncome - totalExpense - totalSavingIn + totalSavingOut;
+        const savings = totalSavingIn - totalSavingOut;
+        return { totalIncome, totalExpense, balance, savings };
+    }
+
+    function saveData() {
+        localStorage.setItem('brankas_ade_transactions', JSON.stringify(transactions));
+    }
+
+    function loadData() {
+        const stored = localStorage.getItem('brankas_ade_transactions');
+        if (stored) {
+            transactions = JSON.parse(stored);
+        } else {
+            // Data contoh
+            transactions = [
+                { id: Date.now()+1, desc: "Gaji Bulanan", amount: 5000000, type: "income", date: new Date().toLocaleDateString('id-ID') },
+                { id: Date.now()+2, desc: "Makan & Kopi", amount: 750000, type: "expense", date: new Date().toLocaleDateString('id-ID') },
+                { id: Date.now()+3, desc: "Transport", amount: 300000, type: "expense", date: new Date().toLocaleDateString('id-ID') }
+            ];
+            saveData();
+        }
+        renderDashboard();
+    }
+
+    function addTransaction(desc, amount, type) {
+        if (!desc.trim()) { alert('Deskripsi tidak boleh kosong'); return false; }
+        if (isNaN(amount) || amount <= 0) { alert('Jumlah harus lebih dari 0'); return false; }
+        const { balance, savings } = calculateAll();
+        if (type === 'saving_out' && savings < amount) { alert(`Tabungan tidak cukup. Tabungan: ${formatRupiah(savings)}`); return false; }
+        if (type === 'saving_in' && balance < amount) { alert(`Sisa kas tidak cukup. Sisa kas: ${formatRupiah(balance)}`); return false; }
+        const newTrans = {
+            id: Date.now(),
+            desc: desc.trim(),
+            amount: Math.floor(amount),
+            type: type,
+            date: new Date().toLocaleDateString('id-ID') + ' ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})
+        };
+        transactions.push(newTrans);
+        saveData();
+        renderDashboard();
+        return true;
+    }
+
+    function deleteTransaction(id) {
+        transactions = transactions.filter(t => t.id !== id);
+        saveData();
+        renderDashboard();
+    }
+
+    function resetAllData() {
+        if (confirm('Hapus SEMUA transaksi dan tabungan? Data tidak bisa dikembalikan.')) {
+            transactions = [];
+            saveData();
+            renderDashboard();
+        }
+    }
+
+    function renderDashboard() {
+        const { totalIncome, totalExpense, balance, savings } = calculateAll();
+        document.getElementById('totalIncome').innerText = formatRupiah(totalIncome);
+        document.getElementById('totalExpense').innerText = formatRupiah(totalExpense);
+        document.getElementById('balance').innerText = formatRupiah(balance);
+        document.getElementById('totalSavings').innerText = formatRupiah(savings);
+        document.getElementById('savingsValue').innerText = formatRupiah(savings);
+
+        const transList = [...transactions].reverse();
+        let html = '';
+        if (transList.length === 0) {
+            html = '<div class="empty">Belum ada transaksi</div>';
+        } else {
+            for (let t of transList) {
+                let cls = '', sign = '', displayDesc = t.desc;
+                if (t.type === 'income') { cls = 'income-text'; sign = '+ '; }
+                else if (t.type === 'expense') { cls = 'expense-text'; sign = '- '; }
+                else if (t.type === 'saving_in') { cls = 'saving-text'; sign = '🏦 Setor: '; displayDesc = `📥 ${t.desc}`; }
+                else { cls = 'saving-text'; sign = '🏧 Ambil: '; displayDesc = `📤 ${t.desc}`; }
+                html += `<div class="transaction-item">
+                    <div><span class="transaction-desc">${escapeHtml(displayDesc)}</span><br><span class="transaction-date">${t.date}</span></div>
+                    <div><span class="transaction-amount ${cls}">${sign}${formatRupiah(t.amount)}</span>
+                    <button class="delete-btn" data-id="${t.id}">🗑️</button></div>
+                </div>`;
+            }
+        }
+        document.getElementById('transList').innerHTML = html;
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => deleteTransaction(parseInt(btn.dataset.id)));
+        });
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // Laporan bulanan (hanya income & expense)
+    function getMonthlyReport() {
+        const filtered = transactions.filter(t => t.type === 'income' || t.type === 'expense');
+        const monthly = {};
+        for (let t of filtered) {
+            let dateStr = t.date.split(' ')[0];
+            let parts = dateStr.split('/');
+            if (parts.length !== 3) continue;
+            let bulan = parts[1];
+            let tahun = parts[2];
+            let key = `${tahun}-${bulan.padStart(2,'0')}`;
+            if (!monthly[key]) monthly[key] = { income: 0, expense: 0, bulanNama: `${bulan}/${tahun}` };
+            if (t.type === 'income') monthly[key].income += t.amount;
+            else monthly[key].expense += t.amount;
+        }
+        let report = Object.keys(monthly).map(key => {
+            let data = monthly[key];
+            return { bulan: data.bulanNama, pemasukan: data.income, pengeluaran: data.expense, saldo: data.income - data.expense };
+        });
+        report.sort((a,b) => {
+            let [blnA, thnA] = a.bulan.split('/');
+            let [blnB, thnB] = b.bulan.split('/');
+            return new Date(thnA, blnA-1) - new Date(thnB, blnB-1);
+        });
+        return report;
+    }
+
+    function showReportModal() {
+        const report = getMonthlyReport();
+        const tbody = document.getElementById('reportBody');
+        if (report.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center">Belum ada transaksi pemasukan/pengeluaran</td></tr>';
+        } else {
+            let html = '';
+            for (let r of report) {
+                html += `<tr>
+                    <td>${r.bulan}</td>
+                    <td>${formatRupiah(r.pemasukan)}</td>
+                    <td>${formatRupiah(r.pengeluaran)}</td>
+                    <td style="font-weight:bold">${formatRupiah(r.saldo)}</td>
+                </tr>`;
+            }
+            tbody.innerHTML = html;
+        }
+        document.getElementById('reportModal').style.display = 'block';
+    }
+
+    function closeModal() {
+        document.getElementById('reportModal').style.display = 'none';
+    }
+
+    function printReport() {
+        window.print();
+    }
+
+    // ======================== LOGIN dengan "adethea" ========================
+    function loginWithCode(code) {
+        // case insensitive
+        if (code.trim().toLowerCase() === 'adethea') {
+            return true;
+        }
+        return false;
+    }
+
+    function showDashboard() {
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+        loadData();
+    }
+
+    function logout() {
+        if (confirm('Keluar dari aplikasi? Data tersimpan.')) {
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('accessCode').value = '';
+            document.getElementById('loginError').innerText = '';
+        }
+    }
+
+    // ======================== EVENT LISTENERS ========================
+    document.getElementById('loginSubmit').addEventListener('click', () => {
+        const code = document.getElementById('accessCode').value;
+        if (loginWithCode(code)) {
+            showDashboard();
+        } else {
+            document.getElementById('loginError').innerText = 'Kode akses salah! Gunakan "adethea"';
+        }
+    });
+    document.getElementById('accessCode').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') document.getElementById('loginSubmit').click();
+    });
+    document.getElementById('logoutBtn').addEventListener('click', logout);
+
+    // Event dashboard
+    document.getElementById('addTransBtn').addEventListener('click', () => {
+        const desc = document.getElementById('desc').value;
+        const amt = parseFloat(document.getElementById('amountNominal').value);
+        const type = document.getElementById('typeSelect').value;
+        if (addTransaction(desc, amt, type)) {
+            document.getElementById('desc').value = '';
+            document.getElementById('amountNominal').value = '';
+        }
+    });
+    document.getElementById('depositBtn').addEventListener('click', () => {
+        let amt = parseFloat(document.getElementById('savingAmount').value);
+        if (isNaN(amt)) amt = 0;
+        if (amt > 0) addTransaction('Setor ke Tabungan', amt, 'saving_in');
+        else alert('Masukkan nominal valid');
+    });
+    document.getElementById('withdrawBtn').addEventListener('click', () => {
+        let amt = parseFloat(document.getElementById('savingAmount').value);
+        if (isNaN(amt)) amt = 0;
+        if (amt > 0) addTransaction('Ambil dari Tabungan', amt, 'saving_out');
+        else alert('Masukkan nominal valid');
+    });
+    document.getElementById('resetBtn').addEventListener('click', resetAllData);
+    document.getElementById('printReportBtn').addEventListener('click', showReportModal);
+    document.querySelector('.close-modal').addEventListener('click', closeModal);
+    document.getElementById('printReportModalBtn').addEventListener('click', printReport);
+    window.addEventListener('click', (e) => { if (e.target === document.getElementById('reportModal')) closeModal(); });
+</script>
+</body>
+</html>
